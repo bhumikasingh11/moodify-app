@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlist | Moodify</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); }
+        .chubby-card { border-radius: 48px; }
+        .chubby-btn { border-radius: 60px; padding: 14px 24px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+        .chubby-btn:hover { transform: scale(1.02); }
+        .song-item { border-radius: 30px; transition: all 0.3s; cursor: pointer; }
+        .song-item:hover { transform: translateX(8px); background: rgba(255,255,255,0.15); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen">
+    <div class="container mx-auto px-6 py-10">
+        <div class="max-w-3xl mx-auto">
+            <div class="glass chubby-card p-8 border border-white/20">
+                <a href="/" class="inline-flex items-center text-purple-200 hover:text-white transition mb-6">← Back</a>
+                <div class="text-center mb-8">
+                    <div class="text-6xl mb-3">
+                        <%= mood === 'Happy' ? '😊' : mood === 'Sad' ? '😢' : mood === 'Energetic' ? '⚡' : mood === 'Romantic' ? '💕' : '😠' %>
+                    </div>
+                    <h1 class="text-4xl font-black text-white mb-2"><%= mood %> Playlist</h1>
+                    <p class="text-purple-200 text-lg">Language: <%= language %> • 5 handpicked songs</p>
+                </div>
+                <div class="space-y-3 mb-8">
+                    <% if (playlist && playlist.length > 0) { 
+                        for(var i = 0; i < Math.min(playlist.length, 5); i++) { %>
+                        <div class="glass song-item p-4 border border-white/20">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold">
+                                    <%= i + 1 %>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-white font-semibold"><%= playlist[i] %></p>
+                                </div>
+                                <div class="text-pink-400 text-xl">🎵</div>
+                            </div>
+                        </div>
+                    <% } 
+                    } else { %>
+                        <p class="text-white text-center">No songs found. Try another mood.</p>
+                    <% } %>
+                </div>
+                <div class="flex gap-4">
+                    <button onclick="location.href='/'" class="flex-1 chubby-btn bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold">Generate New</button>
+                    <button onclick="location.reload()" class="flex-1 chubby-btn bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold">Refresh</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

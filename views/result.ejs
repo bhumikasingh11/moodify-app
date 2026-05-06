@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Result | Moodify</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); }
+        .chubby-card { border-radius: 48px; }
+        .chubby-btn { border-radius: 60px; padding: 12px 24px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+        .chubby-btn:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen">
+    <div class="container mx-auto px-6 py-10">
+        <div class="max-w-2xl mx-auto">
+            <div class="glass chubby-card p-8 border border-white/20">
+                <a href="/" class="inline-flex items-center text-purple-200 hover:text-white transition mb-6">← Back</a>
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-3"><%= emoji %></div>
+                    <h1 class="text-3xl font-black text-white">Mood Analysis</h1>
+                </div>
+                <div class="glass p-6 rounded-3xl text-center mb-6">
+                    <div class="text-4xl mb-2">🎵</div>
+                    <h2 class="text-2xl font-bold text-white"><%= songName %></h2>
+                    <p class="text-purple-200 text-lg"><%= artist %></p>
+                    <p class="text-purple-300 text-sm mt-2">🌍 <%= language %></p>
+                </div>
+                <div class="text-center mb-6">
+                    <div class="text-8xl mb-3"><%= emoji %></div>
+                    <h2 class="text-5xl font-black" style="color: <%= color %>"><%= mood %></h2>
+                    <div class="inline-block bg-white/20 px-5 py-2 rounded-full mt-3">
+                        <span class="text-white font-semibold">Confidence: <%= confidence %>%</span>
+                    </div>
+                </div>
+                <div class="glass p-5 rounded-3xl text-center mb-8">
+                    <p class="text-purple-200"><%= description %></p>
+                </div>
+                <div class="flex gap-4">
+                    <button onclick="location.href='/'" class="flex-1 chubby-btn bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold">Analyze Another</button>
+                    <button onclick="location.href='/'" class="flex-1 chubby-btn bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold">Get Playlist</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
